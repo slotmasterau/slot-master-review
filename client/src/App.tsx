@@ -9,7 +9,13 @@ import { Footer } from "@/components/Footer";
 
 // Pages
 import HomePage from "@/pages/HomePage";
+import SlotsPage from "@/pages/SlotsPage";
 import SlotDetailsPage from "@/pages/SlotDetailsPage";
+import CasinosPage from "@/pages/CasinosPage";
+import CasinoDetailsPage from "@/pages/CasinoDetailsPage";
+import BlogPage from "@/pages/BlogPage";
+import PostPage from "@/pages/PostPage";
+import ResponsibleGamblingPage from "@/pages/ResponsibleGamblingPage";
 import AdminDashboard from "@/pages/AdminDashboard";
 import AuthPage from "@/pages/AuthPage";
 import NotFound from "@/pages/not-found";
@@ -21,19 +27,17 @@ function Router() {
       <main className="flex-grow">
         <Switch>
           <Route path="/" component={HomePage} />
+          <Route path="/slots" component={SlotsPage} />
           <Route path="/slots/:slug" component={SlotDetailsPage} />
+          <Route path="/casinos" component={CasinosPage} />
+          <Route path="/casinos/:slug" component={CasinoDetailsPage} />
+          <Route path="/blog" component={BlogPage} />
+          <Route path="/blog/:slug" component={PostPage} />
+          <Route path="/responsible-gambling" component={ResponsibleGamblingPage} />
           
           {/* Admin Routes */}
           <Route path="/auth" component={AuthPage} />
           <Route path="/admin" component={AdminDashboard} />
-
-          {/* Placeholders for routes to be implemented in full version */}
-          <Route path="/slots">{(params) => <div className="pt-32 text-center">Slots Listing Page (Coming Soon)</div>}</Route>
-          <Route path="/casinos">{(params) => <div className="pt-32 text-center">Casinos Listing Page (Coming Soon)</div>}</Route>
-          <Route path="/casinos/:slug">{(params) => <div className="pt-32 text-center">Casino Details Page (Coming Soon)</div>}</Route>
-          <Route path="/blog">{(params) => <div className="pt-32 text-center">Blog Listing Page (Coming Soon)</div>}</Route>
-          <Route path="/blog/:slug">{(params) => <div className="pt-32 text-center">Article Page (Coming Soon)</div>}</Route>
-          <Route path="/responsible-gambling">{(params) => <div className="pt-32 text-center">Responsible Gambling Page (Coming Soon)</div>}</Route>
 
           {/* Fallback */}
           <Route component={NotFound} />
