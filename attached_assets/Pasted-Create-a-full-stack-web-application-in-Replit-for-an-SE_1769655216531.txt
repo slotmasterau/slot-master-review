@@ -1,0 +1,137 @@
+Create a full-stack web application in Replit for an SEO-optimized online slot review and casino review website targeting the Australian market (18+).
+
+This website is informational and affiliate-based only (no real-money gambling or payment processing).
+
+Tech Stack (Replit Friendly)
+
+Frontend: React + Vite
+
+Backend: Node.js + Express
+
+Database: SQLite (easy Replit setup)
+
+ORM: Prisma
+
+Styling: Tailwind CSS
+
+Project Structure
+
+/frontend – React frontend
+
+/backend – Express API
+
+/backend/prisma – database schema
+
+.env – environment variables
+
+Frontend Requirements
+
+Responsive, fast-loading, editorial casino-review design
+
+Pages:
+
+Home
+
+Slot Reviews (dynamic pages)
+
+Casino Reviews
+
+Best Bonuses
+
+Guides (RTP, Volatility, How Slots Work)
+
+Blog
+
+Responsible Gambling
+
+About
+
+Contact
+
+Components for:
+
+Star ratings
+
+RTP / volatility badges
+
+Pros & cons boxes
+
+Comparison tables
+
+SEO-friendly routing and clean URLs
+
+Affiliate CTA buttons (Visit Casino, Play Demo)
+
+Backend / CMS Requirements
+
+Express REST API
+
+Secure admin authentication (JWT)
+
+Admin dashboard:
+
+Create/edit/delete slot reviews
+
+Create/edit/delete casino reviews
+
+Manage bonuses
+
+Manage blog posts
+
+Editable fields per review:
+
+Title, slug, content
+
+Rating
+
+RTP, volatility, max win
+
+Provider
+
+Pros & cons
+
+Affiliate link
+
+SEO fields per page:
+
+Meta title
+
+Meta description
+
+Schema JSON
+
+Draft / publish system
+
+SEO Requirements
+
+Meta tags generated dynamically
+
+Review, FAQ, Article, and Breadcrumb schema
+
+Internal linking between reviews and guides
+
+Open Graph + Twitter cards
+
+Blog optimized for long-tail keywords
+
+Compliance & Trust
+
+18+ disclaimer visible on all pages
+
+Responsible Gambling page with Australian support links
+
+Affiliate disclosure
+
+No guaranteed-win language
+
+Deliverables
+
+Working Replit project that runs with npm install && npm run dev
+
+Prisma schema + seed data
+
+Sample slot reviews and casino reviews
+
+Clear README with setup instructions
+
+Build clean, maintainable code suitable for future SEO scaling.
