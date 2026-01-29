@@ -1,0 +1,315 @@
+import { useState } from "react";
+import { useAuth } from "@/hooks/use-auth";
+import { useSlots, useCreateSlot, useDeleteSlot } from "@/hooks/use-slots";
+import { useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Plus, Trash2, Edit, Loader2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { InsertSlot } from "@shared/schema";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { insertSlotSchema } from "@shared/schema";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Checkbox } from "@/components/ui/checkbox";
+
+export default function AdminDashboard() {
+  const { data: user, isLoading } = useAuth();
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+
+  if (isLoading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin" /></div>;
+  
+  if (!user || !user.isAdmin) {
+    setLocation("/auth");
+    return null;
+  }
+
+  return (
+    <div className="min-h-screen pt-24 pb-12 container mx-auto px-4">
+      <div className="flex justify-between items-center mb-8">
+        <h1 className="text-3xl font-display font-bold">Admin Dashboard</h1>
+      </div>
+
+      <Tabs defaultValue="slots" className="w-full">
+        <TabsList className="bg-card border border-white/5">
+          <TabsTrigger value="slots">Slots</TabsTrigger>
+          <TabsTrigger value="casinos">Casinos</TabsTrigger>
+          <TabsTrigger value="posts">Blog Posts</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="slots" className="mt-6">
+          <SlotsManager />
+        </TabsContent>
+        <TabsContent value="casinos" className="mt-6">
+          <div className="p-8 text-center text-muted-foreground bg-card border border-white/5 rounded-xl">
+            Casino management coming soon...
+          </div>
+        </TabsContent>
+        <TabsContent value="posts" className="mt-6">
+          <div className="p-8 text-center text-muted-foreground bg-card border border-white/5 rounded-xl">
+            Post management coming soon...
+          </div>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
+
+function SlotsManager() {
+  const { data: slots, isLoading } = useSlots();
+  const { mutate: createSlot } = useCreateSlot();
+  const { mutate: deleteSlot } = useDeleteSlot();
+  const { toast } = useToast();
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
+
+  const form = useForm<InsertSlot>({
+    resolver: zodResolver(insertSlotSchema),
+    defaultValues: {
+      title: "",
+      slug: "",
+      provider: "",
+      rtp: "96.0%",
+      volatility: "High",
+      content: "",
+      rating: 80,
+      isFeatured: false,
+      pros: [],
+      cons: [],
+    }
+  });
+
+  const onSubmit = (data: InsertSlot) => {
+    createSlot(data, {
+      onSuccess: () => {
+        setIsCreateOpen(false);
+        form.reset();
+        toast({ title: "Success", description: "Slot created successfully" });
+      },
+      onError: (err) => {
+        toast({ title: "Error", description: err.message, variant: "destructive" });
+      }
+    });
+  };
+
+  const handleDelete = (id: number) => {
+    if (confirm("Are you sure?")) {
+      deleteSlot(id, {
+        onSuccess: () => toast({ title: "Deleted", description: "Slot removed" })
+      });
+    }
+  };
+
+  return (
+    <div>
+      <div className="flex justify-end mb-4">
+        <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
+          <DialogTrigger asChild>
+            <Button className="gap-2 bg-primary text-primary-foreground"><Plus className="w-4 h-4" /> Add Slot</Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Add New Slot</DialogTitle>
+            </DialogHeader>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="title"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Title</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="slug"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Slug</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="provider"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Provider</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="rtp"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>RTP</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="volatility"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Volatility</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="maxWin"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Max Win</FormLabel>
+                        <FormControl><Input {...field} value={field.value || ""} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <FormField
+                  control={form.control}
+                  name="content"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Content (HTML)</FormLabel>
+                      <FormControl><Textarea className="h-32" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="imageUrl"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Image URL</FormLabel>
+                      <FormControl><Input {...field} value={field.value || ""} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="rating"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Rating (0-100)</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="number" 
+                          {...field} 
+                          onChange={e => field.onChange(Number(e.target.value))}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="isFeatured"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border border-white/10 p-4">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value || false}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>Feature on Homepage</FormLabel>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+
+                <Button type="submit" className="w-full">Create Slot</Button>
+              </form>
+            </Form>
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      <div className="rounded-xl border border-white/5 bg-card overflow-hidden">
+        <Table>
+          <TableHeader>
+            <TableRow className="border-white/5 hover:bg-transparent">
+              <TableHead>Title</TableHead>
+              <TableHead>Provider</TableHead>
+              <TableHead>RTP</TableHead>
+              <TableHead>Rating</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {isLoading ? (
+              <TableRow><TableCell colSpan={5} className="text-center py-8">Loading...</TableCell></TableRow>
+            ) : slots?.map((slot) => (
+              <TableRow key={slot.id} className="border-white/5 hover:bg-white/5">
+                <TableCell className="font-medium">{slot.title}</TableCell>
+                <TableCell>{slot.provider}</TableCell>
+                <TableCell>{slot.rtp}</TableCell>
+                <TableCell>{slot.rating}</TableCell>
+                <TableCell className="text-right space-x-2">
+                  <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-white">
+                    <Edit className="w-4 h-4" />
+                  </Button>
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                    onClick={() => handleDelete(slot.id)}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+  );
+}
