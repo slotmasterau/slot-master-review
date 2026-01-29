@@ -40,8 +40,16 @@ export default function CasinoDetailsPage() {
       <div className="bg-card border-b border-white/5 pb-12 pt-8">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row gap-8 items-center text-center md:text-left">
-            <div className="w-48 h-48 bg-white/5 rounded-2xl border border-white/10 flex items-center justify-center shrink-0">
-              <Trophy className="w-20 h-20 text-primary/50" />
+            <div className="w-48 h-48 bg-white/5 rounded-2xl border border-white/10 flex items-center justify-center shrink-0 overflow-hidden">
+              {casino.imageUrl ? (
+                <img 
+                  src={casino.imageUrl} 
+                  alt={casino.title} 
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <Trophy className="w-20 h-20 text-primary/50" />
+              )}
             </div>
 
             <div className="flex-1">
