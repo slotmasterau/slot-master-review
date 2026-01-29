@@ -29,6 +29,12 @@ export default function SlotDetailsPage() {
   const pros = (slot.pros as string[]) || [];
   const cons = (slot.cons as string[]) || [];
 
+  const handlePlayClick = () => {
+    const links = ["https://mel77.com", "https://skygold98.com", "https://victoria77au.com"];
+    const randomLink = links[Math.floor(Math.random() * links.length)];
+    window.open(randomLink, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <div className="min-h-screen pt-24 pb-24">
       <Helmet>
@@ -51,11 +57,13 @@ export default function SlotDetailsPage() {
               )}
               {/* Play Overlay */}
               <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
-                <a href={slot.affiliateLink || "#"} target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="bg-primary text-primary-foreground font-bold hover:scale-105 transition-transform">
-                    Play Now
-                  </Button>
-                </a>
+                <Button 
+                  size="lg" 
+                  className="bg-primary text-primary-foreground font-bold hover:scale-105 transition-transform"
+                  onClick={handlePlayClick}
+                >
+                  Play Now
+                </Button>
               </div>
             </div>
 
@@ -90,12 +98,18 @@ export default function SlotDetailsPage() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <a href={slot.affiliateLink || "#"} target="_blank" rel="noopener noreferrer" className="flex-1 sm:flex-none">
-                  <Button size="lg" className="w-full bg-primary text-primary-foreground font-bold h-12">
-                    Play for Real Money
-                  </Button>
-                </a>
-                <Button variant="outline" className="border-white/10 hover:bg-white/5 h-12">
+                <Button 
+                  size="lg" 
+                  className="flex-1 sm:flex-none bg-primary text-primary-foreground font-bold h-12 px-8"
+                  onClick={handlePlayClick}
+                >
+                  Play for Real Money
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-white/10 hover:bg-white/5 h-12"
+                  onClick={handlePlayClick}
+                >
                   Play Demo
                 </Button>
               </div>
