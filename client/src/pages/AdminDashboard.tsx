@@ -23,16 +23,17 @@ import {
 } from "@/components/ui/table";
 import { Plus, Trash2, Edit, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { useCasinos, useCreateCasino, useUpdateCasino, useDeleteCasino } from "@/hooks/use-casinos";
-import { usePosts, useCreatePost, useUpdatePost, useDeletePost } from "@/hooks/use-posts";
-import { InsertSlot, InsertCasino, InsertPost, insertCasinoSchema, insertPostSchema } from "@shared/schema";
-
-// ... existing imports
+import { useCasinos, useCreateCasino, useDeleteCasino } from "@/hooks/use-casinos";
+import { usePosts, useCreatePost, useDeletePost } from "@/hooks/use-posts";
+import { InsertSlot, InsertCasino, InsertPost, insertSlotSchema, insertCasinoSchema, insertPostSchema } from "@shared/schema";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Checkbox } from "@/components/ui/checkbox";
 
 export default function AdminDashboard() {
   const { data: user, isLoading } = useAuth();
   const [, setLocation] = useLocation();
-  const { toast } = useToast();
 
   if (isLoading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin" /></div>;
   
