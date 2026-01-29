@@ -106,13 +106,13 @@ export default function CasinoDetailsPage() {
                 <span className="text-muted-foreground flex items-center gap-2">
                   <Shield className="w-4 h-4" /> License
                 </span>
-                <span className="font-semibold text-white">Curacao</span>
+                <span className="font-semibold text-white">{casino.license || "Licensed"}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-white/5">
                 <span className="text-muted-foreground flex items-center gap-2">
                   <CreditCard className="w-4 h-4" /> Payments
                 </span>
-                <span className="font-semibold text-white">Visa, BTC, ETH</span>
+                <span className="font-semibold text-white text-right">{casino.paymentMethods || "Visa, MasterCard"}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-white/5">
                 <span className="text-muted-foreground flex items-center gap-2">

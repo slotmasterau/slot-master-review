@@ -39,6 +39,8 @@ export const casinos = pgTable("casinos", {
   cons: jsonb("cons").$type<string[]>().default([]),
   affiliateLink: text("affiliate_link"),
   imageUrl: text("image_url"),
+  license: text("license"), // Added
+  paymentMethods: text("payment_methods"), // Added
   metaTitle: text("meta_title"),
   metaDescription: text("meta_description"),
   isFeatured: boolean("is_featured").default(false),

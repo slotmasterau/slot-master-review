@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/use-auth";
-import { useSlots, useCreateSlot, useDeleteSlot } from "@/hooks/use-slots";
+import { useSlots, useCreateSlot, useUpdateSlot, useDeleteSlot } from "@/hooks/use-slots";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,9 +23,9 @@ import {
 } from "@/components/ui/table";
 import { Plus, Trash2, Edit, Loader2, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { useCasinos, useCreateCasino, useDeleteCasino } from "@/hooks/use-casinos";
+import { useCasinos, useCreateCasino, useUpdateCasino, useDeleteCasino } from "@/hooks/use-casinos";
 import { usePosts, useCreatePost, useDeletePost } from "@/hooks/use-posts";
-import { InsertSlot, InsertCasino, InsertPost, insertSlotSchema, insertCasinoSchema, insertPostSchema } from "@shared/schema";
+import { Slot, Casino, InsertSlot, InsertCasino, InsertPost, insertSlotSchema, insertCasinoSchema, insertPostSchema } from "@shared/schema";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -108,9 +108,11 @@ function ProsConsEditor({ control, name, label }: { control: any, name: "pros" |
 function CasinosManager() {
   const { data: casinos, isLoading } = useCasinos();
   const { mutate: createCasino } = useCreateCasino();
+  const { mutate: updateCasino } = useUpdateCasino();
   const { mutate: deleteCasino } = useDeleteCasino();
   const { toast } = useToast();
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
 
   const form = useForm<InsertCasino>({
     resolver: zodResolver(insertCasinoSchema),
@@ -122,20 +124,54 @@ function CasinosManager() {
       isFeatured: false,
       pros: [],
       cons: [],
+      license: "",
+      paymentMethods: "",
     }
   });
 
   const onSubmit = (data: InsertCasino) => {
-    createCasino(data, {
-      onSuccess: () => {
-        setIsCreateOpen(false);
-        form.reset();
-        toast({ title: "Success", description: "Casino created successfully" });
-      },
-      onError: (err) => {
-        toast({ title: "Error", description: err.message, variant: "destructive" });
-      }
+    if (editingId) {
+      updateCasino({ id: editingId, ...data }, {
+        onSuccess: () => {
+          setIsOpen(false);
+          setEditingId(null);
+          form.reset();
+          toast({ title: "Success", description: "Casino updated successfully" });
+        },
+        onError: (err) => {
+          toast({ title: "Error", description: err.message, variant: "destructive" });
+        }
+      });
+    } else {
+      createCasino(data, {
+        onSuccess: () => {
+          setIsOpen(false);
+          form.reset();
+          toast({ title: "Success", description: "Casino created successfully" });
+        },
+        onError: (err) => {
+          toast({ title: "Error", description: err.message, variant: "destructive" });
+        }
+      });
+    }
+  };
+
+  const handleEdit = (casino: Casino) => {
+    setEditingId(casino.id);
+    form.reset({
+      title: casino.title,
+      slug: casino.slug,
+      rating: casino.rating,
+      content: casino.content,
+      isFeatured: casino.isFeatured || false,
+      pros: casino.pros || [],
+      cons: casino.cons || [],
+      license: casino.license || "",
+      paymentMethods: casino.paymentMethods || "",
+      affiliateLink: casino.affiliateLink || "",
+      imageUrl: casino.imageUrl || "",
     });
+    setIsOpen(true);
   };
 
   const handleDelete = (id: number) => {
@@ -149,13 +185,30 @@ function CasinosManager() {
   return (
     <div>
       <div className="flex justify-end mb-4">
-        <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-          <DialogTrigger asChild>
-            <Button className="gap-2 bg-primary text-primary-foreground"><Plus className="w-4 h-4" /> Add Casino</Button>
-          </DialogTrigger>
+        <Button 
+          onClick={() => {
+            setEditingId(null);
+            form.reset({
+              title: "",
+              slug: "",
+              rating: 90,
+              content: "",
+              isFeatured: false,
+              pros: [],
+              cons: [],
+              license: "",
+              paymentMethods: "",
+            });
+            setIsOpen(true);
+          }} 
+          className="gap-2 bg-primary text-primary-foreground"
+        >
+          <Plus className="w-4 h-4" /> Add Casino
+        </Button>
+        <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Add New Casino</DialogTitle>
+              <DialogTitle>{editingId ? "Edit Casino" : "Add New Casino"}</DialogTitle>
             </DialogHeader>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -199,6 +252,31 @@ function CasinosManager() {
                 <div className="grid grid-cols-2 gap-6">
                   <ProsConsEditor control={form.control} name="pros" label="Pros" />
                   <ProsConsEditor control={form.control} name="cons" label="Cons" />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="license"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>License</FormLabel>
+                        <FormControl><Input {...field} value={field.value || ""} placeholder="e.g. Curacao" /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="paymentMethods"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Payment Methods</FormLabel>
+                        <FormControl><Input {...field} value={field.value || ""} placeholder="e.g. Visa, BTC, ETH" /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
@@ -250,7 +328,9 @@ function CasinosManager() {
                   )}
                 />
 
-                <Button type="submit" className="w-full">Create Casino</Button>
+                <Button type="submit" className="w-full">
+                  {editingId ? "Update Casino" : "Create Casino"}
+                </Button>
               </form>
             </Form>
           </DialogContent>
@@ -271,9 +351,17 @@ function CasinosManager() {
               <TableRow><TableCell colSpan={3} className="text-center py-8">Loading...</TableCell></TableRow>
             ) : casinos?.map((casino) => (
               <TableRow key={casino.id} className="border-white/5 hover:bg-white/5">
-                <TableCell className="font-medium">{casino.title}</TableCell>
-                <TableCell>{casino.rating}</TableCell>
+                <TableCell className="font-medium text-white">{casino.title}</TableCell>
+                <TableCell className="text-white">{casino.rating}</TableCell>
                 <TableCell className="text-right space-x-2">
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="h-8 w-8 text-muted-foreground hover:text-white"
+                    onClick={() => handleEdit(casino)}
+                  >
+                    <Edit className="w-4 h-4" />
+                  </Button>
                   <Button 
                     variant="ghost" 
                     size="icon" 
@@ -413,8 +501,8 @@ function PostsManager() {
               <TableRow><TableCell colSpan={3} className="text-center py-8">Loading...</TableCell></TableRow>
             ) : posts?.map((post) => (
               <TableRow key={post.id} className="border-white/5 hover:bg-white/5">
-                <TableCell className="font-medium">{post.title}</TableCell>
-                <TableCell>{post.category}</TableCell>
+                <TableCell className="font-medium text-white">{post.title}</TableCell>
+                <TableCell className="text-white">{post.category}</TableCell>
                 <TableCell className="text-right space-x-2">
                   <Button 
                     variant="ghost" 
@@ -437,9 +525,11 @@ function PostsManager() {
 function SlotsManager() {
   const { data: slots, isLoading } = useSlots();
   const { mutate: createSlot } = useCreateSlot();
+  const { mutate: updateSlot } = useUpdateSlot();
   const { mutate: deleteSlot } = useDeleteSlot();
   const { toast } = useToast();
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
 
   const form = useForm<InsertSlot>({
     resolver: zodResolver(insertSlotSchema),
@@ -458,16 +548,50 @@ function SlotsManager() {
   });
 
   const onSubmit = (data: InsertSlot) => {
-    createSlot(data, {
-      onSuccess: () => {
-        setIsCreateOpen(false);
-        form.reset();
-        toast({ title: "Success", description: "Slot created successfully" });
-      },
-      onError: (err) => {
-        toast({ title: "Error", description: err.message, variant: "destructive" });
-      }
+    if (editingId) {
+      updateSlot({ id: editingId, ...data }, {
+        onSuccess: () => {
+          setIsOpen(false);
+          setEditingId(null);
+          form.reset();
+          toast({ title: "Success", description: "Slot updated successfully" });
+        },
+        onError: (err) => {
+          toast({ title: "Error", description: err.message, variant: "destructive" });
+        }
+      });
+    } else {
+      createSlot(data, {
+        onSuccess: () => {
+          setIsOpen(false);
+          form.reset();
+          toast({ title: "Success", description: "Slot created successfully" });
+        },
+        onError: (err) => {
+          toast({ title: "Error", description: err.message, variant: "destructive" });
+        }
+      });
+    }
+  };
+
+  const handleEdit = (slot: Slot) => {
+    setEditingId(slot.id);
+    form.reset({
+      title: slot.title,
+      slug: slot.slug,
+      provider: slot.provider,
+      rtp: slot.rtp,
+      volatility: slot.volatility,
+      content: slot.content,
+      rating: slot.rating,
+      isFeatured: slot.isFeatured || false,
+      pros: slot.pros || [],
+      cons: slot.cons || [],
+      maxWin: slot.maxWin || "",
+      imageUrl: slot.imageUrl || "",
+      affiliateLink: slot.affiliateLink || "",
     });
+    setIsOpen(true);
   };
 
   const handleDelete = (id: number) => {
@@ -481,13 +605,31 @@ function SlotsManager() {
   return (
     <div>
       <div className="flex justify-end mb-4">
-        <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-          <DialogTrigger asChild>
-            <Button className="gap-2 bg-primary text-primary-foreground"><Plus className="w-4 h-4" /> Add Slot</Button>
-          </DialogTrigger>
+        <Button 
+          onClick={() => {
+            setEditingId(null);
+            form.reset({
+              title: "",
+              slug: "",
+              provider: "",
+              rtp: "96.0%",
+              volatility: "High",
+              content: "",
+              rating: 80,
+              isFeatured: false,
+              pros: [],
+              cons: [],
+            });
+            setIsOpen(true);
+          }} 
+          className="gap-2 bg-primary text-primary-foreground"
+        >
+          <Plus className="w-4 h-4" /> Add Slot
+        </Button>
+        <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Add New Slot</DialogTitle>
+              <DialogTitle>{editingId ? "Edit Slot" : "Add New Slot"}</DialogTitle>
             </DialogHeader>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -631,7 +773,9 @@ function SlotsManager() {
                   )}
                 />
 
-                <Button type="submit" className="w-full">Create Slot</Button>
+                <Button type="submit" className="w-full">
+                  {editingId ? "Update Slot" : "Create Slot"}
+                </Button>
               </form>
             </Form>
           </DialogContent>
@@ -654,12 +798,17 @@ function SlotsManager() {
               <TableRow><TableCell colSpan={5} className="text-center py-8">Loading...</TableCell></TableRow>
             ) : slots?.map((slot) => (
               <TableRow key={slot.id} className="border-white/5 hover:bg-white/5">
-                <TableCell className="font-medium">{slot.title}</TableCell>
-                <TableCell>{slot.provider}</TableCell>
-                <TableCell>{slot.rtp}</TableCell>
-                <TableCell>{slot.rating}</TableCell>
+                <TableCell className="font-medium text-white">{slot.title}</TableCell>
+                <TableCell className="text-white">{slot.provider}</TableCell>
+                <TableCell className="text-white">{slot.rtp}</TableCell>
+                <TableCell className="text-white">{slot.rating}</TableCell>
                 <TableCell className="text-right space-x-2">
-                  <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-white">
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="h-8 w-8 text-muted-foreground hover:text-white"
+                    onClick={() => handleEdit(slot)}
+                  >
                     <Edit className="w-4 h-4" />
                   </Button>
                   <Button 
