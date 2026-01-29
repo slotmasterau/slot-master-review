@@ -23,12 +23,11 @@ import {
 } from "@/components/ui/table";
 import { Plus, Trash2, Edit, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { InsertSlot } from "@shared/schema";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { insertSlotSchema } from "@shared/schema";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Checkbox } from "@/components/ui/checkbox";
+import { useCasinos, useCreateCasino, useUpdateCasino, useDeleteCasino } from "@/hooks/use-casinos";
+import { usePosts, useCreatePost, useUpdatePost, useDeletePost } from "@/hooks/use-posts";
+import { InsertSlot, InsertCasino, InsertPost, insertCasinoSchema, insertPostSchema } from "@shared/schema";
+
+// ... existing imports
 
 export default function AdminDashboard() {
   const { data: user, isLoading } = useAuth();
@@ -59,16 +58,336 @@ export default function AdminDashboard() {
           <SlotsManager />
         </TabsContent>
         <TabsContent value="casinos" className="mt-6">
-          <div className="p-8 text-center text-muted-foreground bg-card border border-white/5 rounded-xl">
-            Casino management coming soon...
-          </div>
+          <CasinosManager />
         </TabsContent>
         <TabsContent value="posts" className="mt-6">
-          <div className="p-8 text-center text-muted-foreground bg-card border border-white/5 rounded-xl">
-            Post management coming soon...
-          </div>
+          <PostsManager />
         </TabsContent>
       </Tabs>
+    </div>
+  );
+}
+
+function CasinosManager() {
+  const { data: casinos, isLoading } = useCasinos();
+  const { mutate: createCasino } = useCreateCasino();
+  const { mutate: deleteCasino } = useDeleteCasino();
+  const { toast } = useToast();
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
+
+  const form = useForm<InsertCasino>({
+    resolver: zodResolver(insertCasinoSchema),
+    defaultValues: {
+      title: "",
+      slug: "",
+      rating: 90,
+      content: "",
+      isFeatured: false,
+      pros: [],
+      cons: [],
+    }
+  });
+
+  const onSubmit = (data: InsertCasino) => {
+    createCasino(data, {
+      onSuccess: () => {
+        setIsCreateOpen(false);
+        form.reset();
+        toast({ title: "Success", description: "Casino created successfully" });
+      },
+      onError: (err) => {
+        toast({ title: "Error", description: err.message, variant: "destructive" });
+      }
+    });
+  };
+
+  const handleDelete = (id: number) => {
+    if (confirm("Are you sure?")) {
+      deleteCasino(id, {
+        onSuccess: () => toast({ title: "Deleted", description: "Casino removed" })
+      });
+    }
+  };
+
+  return (
+    <div>
+      <div className="flex justify-end mb-4">
+        <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
+          <DialogTrigger asChild>
+            <Button className="gap-2 bg-primary text-primary-foreground"><Plus className="w-4 h-4" /> Add Casino</Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Add New Casino</DialogTitle>
+            </DialogHeader>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="title"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Title</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="slug"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Slug</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <FormField
+                  control={form.control}
+                  name="content"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Content (HTML)</FormLabel>
+                      <FormControl><Textarea className="h-32" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="rating"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Rating (0-100)</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="number" 
+                            {...field} 
+                            onChange={e => field.onChange(Number(e.target.value))}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                   <FormField
+                    control={form.control}
+                    name="affiliateLink"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Affiliate Link</FormLabel>
+                        <FormControl><Input {...field} value={field.value || ""} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <FormField
+                  control={form.control}
+                  name="isFeatured"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border border-white/10 p-4">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value || false}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>Feature on Homepage</FormLabel>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+
+                <Button type="submit" className="w-full">Create Casino</Button>
+              </form>
+            </Form>
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      <div className="rounded-xl border border-white/5 bg-card overflow-hidden">
+        <Table>
+          <TableHeader>
+            <TableRow className="border-white/5 hover:bg-transparent">
+              <TableHead>Title</TableHead>
+              <TableHead>Rating</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {isLoading ? (
+              <TableRow><TableCell colSpan={3} className="text-center py-8">Loading...</TableCell></TableRow>
+            ) : casinos?.map((casino) => (
+              <TableRow key={casino.id} className="border-white/5 hover:bg-white/5">
+                <TableCell className="font-medium">{casino.title}</TableCell>
+                <TableCell>{casino.rating}</TableCell>
+                <TableCell className="text-right space-x-2">
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                    onClick={() => handleDelete(casino.id)}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+  );
+}
+
+function PostsManager() {
+  const { data: posts, isLoading } = usePosts();
+  const { mutate: createPost } = useCreatePost();
+  const { mutate: deletePost } = useDeletePost();
+  const { toast } = useToast();
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
+
+  const form = useForm<InsertPost>({
+    resolver: zodResolver(insertPostSchema),
+    defaultValues: {
+      title: "",
+      slug: "",
+      category: "Guide",
+      content: "",
+    }
+  });
+
+  const onSubmit = (data: InsertPost) => {
+    createPost(data, {
+      onSuccess: () => {
+        setIsCreateOpen(false);
+        form.reset();
+        toast({ title: "Success", description: "Post created successfully" });
+      },
+      onError: (err) => {
+        toast({ title: "Error", description: err.message, variant: "destructive" });
+      }
+    });
+  };
+
+  const handleDelete = (id: number) => {
+    if (confirm("Are you sure?")) {
+      deletePost(id, {
+        onSuccess: () => toast({ title: "Deleted", description: "Post removed" })
+      });
+    }
+  };
+
+  return (
+    <div>
+      <div className="flex justify-end mb-4">
+        <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
+          <DialogTrigger asChild>
+            <Button className="gap-2 bg-primary text-primary-foreground"><Plus className="w-4 h-4" /> Add Post</Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Add New Post</DialogTitle>
+            </DialogHeader>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="title"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Title</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="slug"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Slug</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <FormField
+                  control={form.control}
+                  name="category"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Category</FormLabel>
+                      <FormControl><Input {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="content"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Content (HTML)</FormLabel>
+                      <FormControl><Textarea className="h-48" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <Button type="submit" className="w-full">Create Post</Button>
+              </form>
+            </Form>
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      <div className="rounded-xl border border-white/5 bg-card overflow-hidden">
+        <Table>
+          <TableHeader>
+            <TableRow className="border-white/5 hover:bg-transparent">
+              <TableHead>Title</TableHead>
+              <TableHead>Category</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {isLoading ? (
+              <TableRow><TableCell colSpan={3} className="text-center py-8">Loading...</TableCell></TableRow>
+            ) : posts?.map((post) => (
+              <TableRow key={post.id} className="border-white/5 hover:bg-white/5">
+                <TableCell className="font-medium">{post.title}</TableCell>
+                <TableCell>{post.category}</TableCell>
+                <TableCell className="text-right space-x-2">
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                    onClick={() => handleDelete(post.id)}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
     </div>
   );
 }
