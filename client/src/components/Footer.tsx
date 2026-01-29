@@ -9,10 +9,10 @@ export function Footer() {
           <div className="col-span-1 md:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-6">
               <div className="w-8 h-8 rounded bg-primary flex items-center justify-center text-primary-foreground font-bold font-display">
-                V
+                S
               </div>
               <span className="text-2xl font-display font-bold text-white">
-                Vegas<span className="text-primary">Vault</span>
+                Slot<span className="text-primary">Master</span>
               </span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
@@ -83,7 +83,7 @@ export function Footer() {
           </div>
           
           <div className="text-center mt-8 text-xs text-muted-foreground">
-            © {new Date().getFullYear()} VegasVault. All rights reserved.
+            © {new Date().getFullYear()} SlotMaster. All rights reserved.
           </div>
         </div>
       </div>

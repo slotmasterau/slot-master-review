@@ -32,7 +32,7 @@ export default function SlotDetailsPage() {
   return (
     <div className="min-h-screen pt-24 pb-24">
       <Helmet>
-        <title>{slot.metaTitle || `${slot.title} Review - VegasVault`}</title>
+        <title>{slot.metaTitle || `${slot.title} Review - SlotMaster`}</title>
         <meta name="description" content={slot.metaDescription || ""} />
       </Helmet>
 

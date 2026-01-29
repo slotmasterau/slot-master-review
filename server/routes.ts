@@ -268,15 +268,15 @@ export async function registerRoutes(
   const existingCasinos = await storage.getCasinos();
   if (existingCasinos.length === 0) {
     await storage.createCasino({
-      title: "LuckyWins",
-      slug: "lucky-wins",
+      title: "SlotMaster",
+      slug: "slot-master",
       rating: 95,
-      content: "LuckyWins offers great bonuses...",
+      content: "SlotMaster offers great bonuses...",
       pros: ["Fast withdrawals", "24/7 Support"],
       cons: ["Limited table games"],
       isFeatured: true,
-      metaTitle: "LuckyWins Casino Review",
-      metaDescription: "Full review of LuckyWins casino.",
+      metaTitle: "SlotMaster Casino Review",
+      metaDescription: "Full review of SlotMaster casino.",
     });
   }
   
