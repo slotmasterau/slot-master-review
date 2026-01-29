@@ -21,12 +21,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Plus, Trash2, Edit, Loader2 } from "lucide-react";
+import { Plus, Trash2, Edit, Loader2, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useCasinos, useCreateCasino, useDeleteCasino } from "@/hooks/use-casinos";
 import { usePosts, useCreatePost, useDeletePost } from "@/hooks/use-posts";
 import { InsertSlot, InsertCasino, InsertPost, insertSlotSchema, insertCasinoSchema, insertPostSchema } from "@shared/schema";
-import { useForm } from "react-hook-form";
+import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -45,7 +45,7 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen pt-24 pb-12 container mx-auto px-4">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-display font-bold">Admin Dashboard</h1>
+        <h1 className="text-3xl font-display font-bold text-white">Admin Dashboard</h1>
       </div>
 
       <Tabs defaultValue="slots" className="w-full">
@@ -65,6 +65,42 @@ export default function AdminDashboard() {
           <PostsManager />
         </TabsContent>
       </Tabs>
+    </div>
+  );
+}
+
+function ProsConsEditor({ control, name, label }: { control: any, name: "pros" | "cons", label: string }) {
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name
+  });
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <FormLabel>{label}</FormLabel>
+        <Button type="button" variant="outline" size="sm" onClick={() => append("")} className="h-7 text-xs">
+          <Plus className="w-3 h-3 mr-1" /> Add
+        </Button>
+      </div>
+      <div className="space-y-2">
+        {fields.map((field, index) => (
+          <div key={field.id} className="flex gap-2">
+            <FormField
+              control={control}
+              name={`${name}.${index}`}
+              render={({ field }) => (
+                <FormControl>
+                  <Input {...field} placeholder={`Enter ${label.toLowerCase()} item`} />
+                </FormControl>
+              )}
+            />
+            <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)} className="h-9 w-9 shrink-0 text-muted-foreground hover:text-destructive">
+              <X className="w-4 h-4" />
+            </Button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -122,7 +158,7 @@ function CasinosManager() {
               <DialogTitle>Add New Casino</DialogTitle>
             </DialogHeader>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <div className="grid grid-cols-2 gap-4">
                   <FormField
                     control={form.control}
@@ -159,6 +195,11 @@ function CasinosManager() {
                     </FormItem>
                   )}
                 />
+
+                <div className="grid grid-cols-2 gap-6">
+                  <ProsConsEditor control={form.control} name="pros" label="Pros" />
+                  <ProsConsEditor control={form.control} name="cons" label="Cons" />
+                </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <FormField
@@ -449,7 +490,7 @@ function SlotsManager() {
               <DialogTitle>Add New Slot</DialogTitle>
             </DialogHeader>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <div className="grid grid-cols-2 gap-4">
                   <FormField
                     control={form.control}
@@ -537,6 +578,11 @@ function SlotsManager() {
                   )}
                 />
 
+                <div className="grid grid-cols-2 gap-6">
+                  <ProsConsEditor control={form.control} name="pros" label="Pros" />
+                  <ProsConsEditor control={form.control} name="cons" label="Cons" />
+                </div>
+
                 <FormField
                   control={form.control}
                   name="imageUrl"
@@ -592,15 +638,15 @@ function SlotsManager() {
         </Dialog>
       </div>
 
-      <div className="rounded-xl border border-white/5 bg-card overflow-hidden">
+      <div className="rounded-xl border border-white/5 bg-card overflow-hidden text-white">
         <Table>
           <TableHeader>
             <TableRow className="border-white/5 hover:bg-transparent">
-              <TableHead>Title</TableHead>
-              <TableHead>Provider</TableHead>
-              <TableHead>RTP</TableHead>
-              <TableHead>Rating</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead className="text-muted-foreground">Title</TableHead>
+              <TableHead className="text-muted-foreground">Provider</TableHead>
+              <TableHead className="text-muted-foreground">RTP</TableHead>
+              <TableHead className="text-muted-foreground">Rating</TableHead>
+              <TableHead className="text-right text-muted-foreground">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
