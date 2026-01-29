@@ -58,12 +58,12 @@ export class DatabaseStorage implements IStorage {
 
   // Slots
   async getSlots(limit?: number, featured?: boolean): Promise<Slot[]> {
-    let query = db.select().from(slots).orderBy(desc(slots.createdAt));
+    let query: any = db.select().from(slots).orderBy(desc(slots.createdAt));
     if (featured) {
-      query = query.where(eq(slots.isFeatured, true)) as any;
+      query = query.where(eq(slots.isFeatured, true));
     }
     if (limit) {
-      query = query.limit(limit) as any;
+      query = query.limit(limit);
     }
     return await query;
   }
@@ -84,7 +84,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateSlot(id: number, updates: Partial<InsertSlot>): Promise<Slot> {
-    const [slot] = await db.update(slots).set(updates).where(eq(slots.id, id).as(eq(slots.id, id))).returning();
+    const [slot] = await db.update(slots).set(updates).where(eq(slots.id, id)).returning();
     return slot;
   }
 
@@ -94,12 +94,12 @@ export class DatabaseStorage implements IStorage {
 
   // Casinos
   async getCasinos(limit?: number, featured?: boolean): Promise<Casino[]> {
-    let query = db.select().from(casinos).orderBy(desc(casinos.createdAt));
+    let query: any = db.select().from(casinos).orderBy(desc(casinos.createdAt));
     if (featured) {
-      query = query.where(eq(casinos.isFeatured, true)) as any;
+      query = query.where(eq(casinos.isFeatured, true));
     }
     if (limit) {
-      query = query.limit(limit) as any;
+      query = query.limit(limit);
     }
     return await query;
   }
@@ -130,9 +130,9 @@ export class DatabaseStorage implements IStorage {
 
   // Posts
   async getPosts(category?: string): Promise<Post[]> {
-    let query = db.select().from(posts).orderBy(desc(posts.createdAt));
+    let query: any = db.select().from(posts).orderBy(desc(posts.createdAt));
     if (category) {
-      query = query.where(eq(posts.category, category)) as any;
+      query = query.where(eq(posts.category, category));
     }
     return await query;
   }

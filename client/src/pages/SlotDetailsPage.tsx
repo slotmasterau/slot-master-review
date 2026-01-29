@@ -2,7 +2,7 @@ import { useParams } from "wouter";
 import { useSlot } from "@/hooks/use-slots";
 import { StarRating } from "@/components/StarRating";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, XCircle, BarChart3, Trophy, ArrowRight } from "lucide-react";
+import { CheckCircle2, XCircle, BarChart3, Trophy, ArrowRight, Zap } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
 export default function SlotDetailsPage() {

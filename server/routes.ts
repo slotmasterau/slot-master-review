@@ -115,7 +115,8 @@ export async function registerRoutes(
   });
 
   app.get(api.slots.getBySlug.path, async (req, res) => {
-    const slot = await storage.getSlotBySlug(req.params.slug);
+    const slug = req.params.slug as string;
+    const slot = await storage.getSlotBySlug(slug);
     if (!slot) return res.status(404).json({ message: "Slot not found" });
     res.json(slot);
   });
@@ -158,7 +159,8 @@ export async function registerRoutes(
   });
 
   app.get(api.casinos.getBySlug.path, async (req, res) => {
-    const casino = await storage.getCasinoBySlug(req.params.slug);
+    const slug = req.params.slug as string;
+    const casino = await storage.getCasinoBySlug(slug);
     if (!casino) return res.status(404).json({ message: "Casino not found" });
     res.json(casino);
   });
@@ -200,7 +202,8 @@ export async function registerRoutes(
   });
 
   app.get(api.posts.getBySlug.path, async (req, res) => {
-    const post = await storage.getPostBySlug(req.params.slug);
+    const slug = req.params.slug as string;
+    const post = await storage.getPostBySlug(slug);
     if (!post) return res.status(404).json({ message: "Post not found" });
     res.json(post);
   });
