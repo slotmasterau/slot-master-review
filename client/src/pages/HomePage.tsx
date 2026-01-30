@@ -130,9 +130,9 @@ export default function HomePage() {
                 viewport={{ once: true }}
                 className="bg-card rounded-2xl p-6 border border-white/5 hover:border-primary/30 transition-colors flex flex-col md:flex-row items-center gap-6 md:gap-8"
               >
-                <div className="w-full md:w-48 h-24 bg-white/5 rounded-xl flex items-center justify-center shrink-0 overflow-hidden p-2">
+                <div className="w-full md:w-48 h-24 bg-white/5 rounded-xl flex items-center justify-center shrink-0 overflow-hidden">
                   {casino.imageUrl ? (
-                    <img src={casino.imageUrl} alt={casino.title} className="max-w-full max-h-full object-contain filter drop-shadow-lg" />
+                    <img src={casino.imageUrl} alt={casino.title} className="w-full h-full object-cover" />
                   ) : (
                     <Trophy className="w-10 h-10 text-primary/50" />
                   )}
