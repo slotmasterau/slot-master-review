@@ -7,15 +7,13 @@ export function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-2">
-            <Link href="/" className="flex items-center gap-4 mb-6">
-              <div className="w-48 h-24 bg-white/5 rounded-xl flex items-center justify-center shrink-0 overflow-hidden p-2">
-                <img src="/logo.png" alt="Slot Master AU" className="max-w-full max-h-full object-contain filter drop-shadow-md brightness-110 contrast-110" />
-              </div>
+            <Link href="/" className="flex items-center gap-3 mb-6">
+              <img src="/logo.png" alt="Slot Master AU" className="w-14 h-14 object-cover rounded-full drop-shadow-[0_0_12px_rgba(255,215,0,0.3)]" />
               <div className="flex flex-col">
-                <span className="text-3xl font-display font-bold text-white leading-none">
+                <span className="text-2xl font-display font-bold text-white leading-none">
                   Slot Master <span className="text-primary">AU</span>
                 </span>
-                <span className="text-xs text-muted-foreground font-medium uppercase tracking-widest mt-1.5">Certified Review Authority</span>
+                <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest mt-1.5">Certified Review Authority</span>
               </div>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
