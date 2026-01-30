@@ -33,10 +33,10 @@ export function Navigation() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
           <div className="w-8 h-8 rounded bg-gradient-to-br from-primary to-yellow-600 flex items-center justify-center text-background font-bold text-xl font-display group-hover:scale-105 transition-transform">
-            S
+            <Gamepad2 className="w-5 h-5" />
           </div>
           <span className="text-xl font-display font-bold tracking-tight text-white group-hover:text-primary transition-colors">
-            Slot<span className="text-primary">Master</span>
+            Slot Master <span className="text-primary">AU</span>
           </span>
         </Link>
 
