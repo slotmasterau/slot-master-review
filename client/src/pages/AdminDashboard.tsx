@@ -24,8 +24,8 @@ import {
 import { Plus, Trash2, Edit, Loader2, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useCasinos, useCreateCasino, useUpdateCasino, useDeleteCasino } from "@/hooks/use-casinos";
-import { usePosts, useCreatePost, useDeletePost } from "@/hooks/use-posts";
-import { Slot, Casino, InsertSlot, InsertCasino, InsertPost, insertSlotSchema, insertCasinoSchema, insertPostSchema } from "@shared/schema";
+import { usePosts, useCreatePost, useUpdatePost, useDeletePost } from "@/hooks/use-posts";
+import { Slot, Casino, Post, InsertSlot, InsertCasino, InsertPost, insertSlotSchema, insertCasinoSchema, insertPostSchema } from "@shared/schema";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -395,9 +395,11 @@ function CasinosManager() {
 function PostsManager() {
   const { data: posts, isLoading } = usePosts();
   const { mutate: createPost } = useCreatePost();
+  const { mutate: updatePost } = useUpdatePost();
   const { mutate: deletePost } = useDeletePost();
   const { toast } = useToast();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
 
   const form = useForm<InsertPost>({
     resolver: zodResolver(insertPostSchema),
@@ -406,20 +408,50 @@ function PostsManager() {
       slug: "",
       category: "Guide",
       content: "",
+      imageUrl: "",
     }
   });
 
-  const onSubmit = (data: InsertPost) => {
-    createPost(data, {
-      onSuccess: () => {
-        setIsCreateOpen(false);
-        form.reset();
-        toast({ title: "Success", description: "Post created successfully" });
-      },
-      onError: (err) => {
-        toast({ title: "Error", description: err.message, variant: "destructive" });
-      }
+  const handleEdit = (post: Post) => {
+    setEditingId(post.id);
+    form.reset({
+      title: post.title,
+      slug: post.slug,
+      category: post.category,
+      content: post.content,
+      imageUrl: post.imageUrl || "",
+      metaTitle: post.metaTitle || "",
+      metaDescription: post.metaDescription || "",
+      published: post.published || false,
     });
+    setIsCreateOpen(true);
+  };
+
+  const onSubmit = (data: InsertPost) => {
+    if (editingId) {
+      updatePost({ id: editingId, ...data }, {
+        onSuccess: () => {
+          setIsCreateOpen(false);
+          setEditingId(null);
+          form.reset();
+          toast({ title: "Success", description: "Post updated successfully" });
+        },
+        onError: (err) => {
+          toast({ title: "Error", description: err.message, variant: "destructive" });
+        }
+      });
+    } else {
+      createPost(data, {
+        onSuccess: () => {
+          setIsCreateOpen(false);
+          form.reset();
+          toast({ title: "Success", description: "Post created successfully" });
+        },
+        onError: (err) => {
+          toast({ title: "Error", description: err.message, variant: "destructive" });
+        }
+      });
+    }
   };
 
   const handleDelete = (id: number) => {
@@ -433,13 +465,25 @@ function PostsManager() {
   return (
     <div>
       <div className="flex justify-end mb-4">
-        <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
+        <Dialog open={isCreateOpen} onOpenChange={(open) => {
+          setIsCreateOpen(open);
+          if (!open) {
+            setEditingId(null);
+            form.reset({
+              title: "",
+              slug: "",
+              category: "Guide",
+              content: "",
+              imageUrl: "",
+            });
+          }
+        }}>
           <DialogTrigger asChild>
             <Button className="gap-2 bg-primary text-primary-foreground"><Plus className="w-4 h-4" /> Add Post</Button>
           </DialogTrigger>
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Add New Post</DialogTitle>
+              <DialogTitle>{editingId ? "Edit Post" : "Add New Post"}</DialogTitle>
             </DialogHeader>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -492,7 +536,19 @@ function PostsManager() {
                   )}
                 />
 
-                <Button type="submit" className="w-full">Create Post</Button>
+                <FormField
+                  control={form.control}
+                  name="imageUrl"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Image URL</FormLabel>
+                      <FormControl><Input {...field} value={field.value || ""} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <Button type="submit" className="w-full">{editingId ? "Update Post" : "Create Post"}</Button>
               </form>
             </Form>
           </DialogContent>
@@ -516,6 +572,14 @@ function PostsManager() {
                 <TableCell className="font-medium text-white">{post.title}</TableCell>
                 <TableCell className="text-white">{post.category}</TableCell>
                 <TableCell className="text-right space-x-2">
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="h-8 w-8 text-muted-foreground hover:text-white"
+                    onClick={() => handleEdit(post)}
+                  >
+                    <Edit className="w-4 h-4" />
+                  </Button>
                   <Button 
                     variant="ghost" 
                     size="icon" 
