@@ -32,8 +32,8 @@ export function Navigation() {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
-          <img src="/logo.png" alt="Slot Master AU" className="w-8 h-8 rounded-lg group-hover:scale-105 transition-transform" />
-          <span className="text-xl font-display font-bold tracking-tight text-white group-hover:text-primary transition-colors">
+          <img src="/logo.png" alt="Slot Master AU" className="w-10 h-10 rounded-lg group-hover:scale-105 transition-transform bg-white/10" />
+          <span className="text-2xl font-display font-bold tracking-tight text-white group-hover:text-primary transition-colors">
             Slot Master <span className="text-primary">AU</span>
           </span>
         </Link>
