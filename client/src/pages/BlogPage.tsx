@@ -44,7 +44,7 @@ export default function BlogPage() {
                         <img 
                           src={post.imageUrl} 
                           alt={post.title} 
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 bg-white/5" 
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">

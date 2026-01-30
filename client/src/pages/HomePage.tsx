@@ -177,7 +177,7 @@ export default function HomePage() {
                 <article className="h-full flex flex-col">
                   <div className="aspect-[4/3] rounded-2xl bg-muted overflow-hidden mb-6 relative">
                     {post.imageUrl ? (
-                      <img src={post.imageUrl} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <img src={post.imageUrl} alt={post.title} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 bg-white/5" />
                     ) : (
                       <div className="w-full h-full bg-white/5 flex items-center justify-center">
                         <Star className="w-8 h-8 text-muted-foreground" />

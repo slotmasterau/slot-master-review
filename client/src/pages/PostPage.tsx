@@ -51,8 +51,8 @@ export default function PostPage() {
             {post.title}
           </h1>
           {post.imageUrl && (
-            <div className="aspect-[21/9] rounded-3xl overflow-hidden border border-white/5 mb-12 shadow-2xl">
-              <img src={post.imageUrl} alt={post.title} className="w-full h-full object-cover" />
+            <div className="aspect-[21/9] rounded-3xl overflow-hidden border border-white/5 mb-12 shadow-2xl bg-white/5">
+              <img src={post.imageUrl} alt={post.title} className="w-full h-full object-contain" />
             </div>
           )}
         </header>
