@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-6">
-              <img src="/logo.png" alt="Slot Master AU" className="w-10 h-10 rounded-lg bg-white/10" />
+              <img src="/logo.png" alt="Slot Master AU" className="w-12 h-12 rounded-lg drop-shadow-[0_0_8px_rgba(255,215,0,0.2)]" />
               <span className="text-2xl font-display font-bold text-white">
                 Slot Master <span className="text-primary">AU</span>
               </span>
