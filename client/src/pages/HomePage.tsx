@@ -34,8 +34,7 @@ export default function HomePage() {
                 #1 Trusted Casino Review Platform
               </span>
               <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight mb-6 text-white">
-                Play Smarter. <br />
-                <span className="text-gradient-gold">Win Bigger.</span>
+                Slot Master <span className="text-gradient-gold">AU</span>
               </h1>
               <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
                 Expert reviews, RTP analysis, and exclusive bonuses. We cut through the noise to bring you the best gaming experiences.

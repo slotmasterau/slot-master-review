@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ShieldCheck, AlertTriangle } from "lucide-react";
+import { ShieldCheck, AlertTriangle, Gamepad } from "lucide-react";
 
 export function Footer() {
   return (
@@ -9,7 +9,7 @@ export function Footer() {
           <div className="col-span-1 md:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-6">
               <div className="w-8 h-8 rounded bg-primary flex items-center justify-center text-primary-foreground font-bold font-display">
-                <Gamepad2 className="w-5 h-5" />
+                <Gamepad className="w-5 h-5" />
               </div>
               <span className="text-2xl font-display font-bold text-white">
                 Slot Master <span className="text-primary">AU</span>

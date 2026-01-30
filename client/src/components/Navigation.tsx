@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { 
   Menu, 
   X, 
-  Gamepad2, 
+  Gamepad, 
   Dices, 
   Newspaper, 
   ShieldCheck, 
@@ -21,7 +21,7 @@ export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
 
   const links = [
-    { href: "/slots", label: "Slots Review", icon: Gamepad2 },
+    { href: "/slots", label: "Slots Review", icon: Gamepad },
     { href: "/casinos", label: "Top Casinos", icon: Dices },
     { href: "/blog", label: "Strategy Guide", icon: Newspaper },
     { href: "/responsible-gambling", label: "Play Safe", icon: ShieldCheck },
@@ -33,7 +33,7 @@ export function Navigation() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
           <div className="w-8 h-8 rounded bg-gradient-to-br from-primary to-yellow-600 flex items-center justify-center text-background font-bold text-xl font-display group-hover:scale-105 transition-transform">
-            <Gamepad2 className="w-5 h-5" />
+            <Gamepad className="w-5 h-5" />
           </div>
           <span className="text-xl font-display font-bold tracking-tight text-white group-hover:text-primary transition-colors">
             Slot Master <span className="text-primary">AU</span>
