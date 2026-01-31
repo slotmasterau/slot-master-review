@@ -33,9 +33,15 @@ export default function HomePage() {
               <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-6">
                 #1 Trusted Casino Review Platform
               </span>
-              <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight mb-6 text-white flex flex-wrap items-center gap-4">
+              <h1 className="text-5xl md:text-8xl font-display font-bold leading-tight mb-6 text-white flex flex-wrap items-center gap-6">
                 Slot Master <span className="text-gradient-gold">AU</span>
-                <img src="/certified-seal.png" alt="Certified Legit" className="w-16 h-16 md:w-24 md:h-24 animate-in fade-in zoom-in duration-700 delay-300 drop-shadow-[0_0_15px_rgba(255,215,0,0.3)]" />
+                <motion.img 
+                  src="/certified-seal.png" 
+                  alt="Certified Legit" 
+                  className="w-24 h-24 md:w-40 md:h-40 drop-shadow-[0_0_20px_rgba(255,215,0,0.4)]"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                />
               </h1>
               <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
                 Expert reviews, RTP analysis, and exclusive bonuses. We cut through the noise to bring you the best gaming experiences.
