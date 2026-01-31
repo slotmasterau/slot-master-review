@@ -63,7 +63,7 @@ export default function HomePage() {
               <img 
                 src="/hero-logo.png" 
                 alt="Slot Master AU Logo" 
-                className="relative z-10 w-[450px] h-[450px] object-contain drop-shadow-[0_0_50px_rgba(255,215,0,0.3)] mx-auto"
+                className="relative z-10 w-[450px] h-[450px] object-contain rounded-full drop-shadow-[0_0_50px_rgba(255,215,0,0.3)] mx-auto"
               />
             </motion.div>
           </div>
