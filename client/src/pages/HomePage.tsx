@@ -24,32 +24,61 @@ export default function HomePage() {
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
+            <div className="max-w-2xl">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-6">
+                  #1 Trusted Casino Review Platform
+                </span>
+                <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight mb-6 text-white text-balance">
+                  Slot Master <span className="text-gradient-gold">AU</span>
+                </h1>
+                <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
+                  Expert reviews, RTP analysis, and exclusive bonuses. We cut through the noise to bring you the best gaming experiences.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Link href="/casinos">
+                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8 h-14 rounded-xl text-lg w-full sm:w-auto">
+                      Find Best Casinos
+                    </Button>
+                  </Link>
+                  <Link href="/slots">
+                    <Button size="lg" variant="outline" className="border-white/10 hover:bg-white/5 text-white h-14 rounded-xl text-lg w-full sm:w-auto gap-2">
+                      Browse Slots <ArrowRight className="w-5 h-5" />
+                    </Button>
+                  </Link>
+                </div>
+              </motion.div>
+            </div>
+
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="relative hidden lg:block"
             >
-              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-6">
-                #1 Trusted Casino Review Platform
-              </span>
-              <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight mb-6 text-white">
-                Slot Master <span className="text-gradient-gold">AU</span>
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
-                Expert reviews, RTP analysis, and exclusive bonuses. We cut through the noise to bring you the best gaming experiences.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/casinos">
-                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8 h-14 rounded-xl text-lg w-full sm:w-auto">
-                    Find Best Casinos
-                  </Button>
-                </Link>
-                <Link href="/slots">
-                  <Button size="lg" variant="outline" className="border-white/10 hover:bg-white/5 text-white h-14 rounded-xl text-lg w-full sm:w-auto gap-2">
-                    Browse Slots <ArrowRight className="w-5 h-5" />
-                  </Button>
-                </Link>
+              <div className="relative w-[400px] h-[400px]">
+                {/* Decorative outer glow */}
+                <div className="absolute inset-0 bg-primary/20 rounded-full blur-[100px] animate-pulse" />
+                
+                {/* The Logo "Seal" in the position indicated by the red circle in the user's photo */}
+                <div className="relative w-full h-full rounded-full border border-primary/20 p-8 bg-black/40 backdrop-blur-sm flex items-center justify-center">
+                  <img 
+                    src="/logo.png" 
+                    alt="Slot Master AU Certified" 
+                    className="w-full h-full object-contain rounded-full drop-shadow-[0_0_30px_rgba(255,215,0,0.5)]"
+                  />
+                  {/* Rotating text or badge could go here, but keeping it clean as per logo style */}
+                </div>
+
+                {/* Authority Badge overlay */}
+                <div className="absolute -bottom-4 -right-4 bg-primary text-primary-foreground px-6 py-2 rounded-full font-bold text-sm shadow-2xl border-2 border-background transform rotate-12">
+                  CERTIFIED AUTHORITY
+                </div>
               </div>
             </motion.div>
           </div>
