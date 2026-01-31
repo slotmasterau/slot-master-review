@@ -31,13 +31,13 @@ export function Navigation() {
     <nav className="sticky top-0 z-50 w-full border-b border-white/5 bg-background/80 backdrop-blur-xl">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <img src="/logo.png" alt="Slot Master AU" className="w-14 h-14 object-cover rounded-full group-hover:scale-110 transition-transform drop-shadow-[0_0_12px_rgba(255,215,0,0.4)]" />
+        <Link href="/" className="flex items-center gap-4 group">
+          <img src="/logo.png" alt="Slot Master AU" className="w-16 h-16 object-cover rounded-full group-hover:scale-110 transition-transform drop-shadow-[0_0_15px_rgba(255,215,0,0.5)] border-2 border-primary/20" />
           <div className="flex flex-col">
-            <span className="text-xl font-display font-bold tracking-tight text-white group-hover:text-primary transition-colors leading-none">
+            <span className="text-2xl font-display font-bold tracking-tight text-white group-hover:text-primary transition-colors leading-none">
               Slot Master <span className="text-primary">AU</span>
             </span>
-            <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest mt-1">Verified Reviews</span>
+            <span className="text-xs text-muted-foreground font-medium uppercase tracking-widest mt-1">Certified Review Authority</span>
           </div>
         </Link>
 
