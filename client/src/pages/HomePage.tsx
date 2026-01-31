@@ -24,7 +24,7 @@ export default function HomePage() {
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -51,6 +51,20 @@ export default function HomePage() {
                   </Button>
                 </Link>
               </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="hidden lg:block relative"
+            >
+              <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl animate-pulse" />
+              <img 
+                src="/hero-logo.png" 
+                alt="Slot Master AU Logo" 
+                className="relative z-10 w-[450px] h-[450px] object-contain drop-shadow-[0_0_50px_rgba(255,215,0,0.3)] mx-auto"
+              />
             </motion.div>
           </div>
         </div>
