@@ -24,52 +24,33 @@ export default function HomePage() {
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-3xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="flex flex-col md:flex-row items-center gap-12"
             >
-              <div className="flex-1">
-                <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-6">
-                  #1 Trusted Casino Review Platform
-                </span>
-                <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight mb-6 text-white">
-                  Slot Master <span className="text-gradient-gold">AU</span>
-                </h1>
-                <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
-                  Expert reviews, RTP analysis, and exclusive bonuses. We cut through the noise to bring you the best gaming experiences.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <Link href="/casinos">
-                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8 h-14 rounded-xl text-lg w-full sm:w-auto">
-                      Find Best Casinos
-                    </Button>
-                  </Link>
-                  <Link href="/slots">
-                    <Button size="lg" variant="outline" className="border-white/10 hover:bg-white/5 text-white h-14 rounded-xl text-lg w-full sm:w-auto gap-2">
-                      Browse Slots <ArrowRight className="w-5 h-5" />
-                    </Button>
-                  </Link>
-                </div>
+              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-6">
+                #1 Trusted Casino Review Platform
+              </span>
+              <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight mb-6 text-white">
+                Slot Master <span className="text-gradient-gold">AU</span>
+              </h1>
+              <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
+                Expert reviews, RTP analysis, and exclusive bonuses. We cut through the noise to bring you the best gaming experiences.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link href="/casinos">
+                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8 h-14 rounded-xl text-lg w-full sm:w-auto">
+                    Find Best Casinos
+                  </Button>
+                </Link>
+                <Link href="/slots">
+                  <Button size="lg" variant="outline" className="border-white/10 hover:bg-white/5 text-white h-14 rounded-xl text-lg w-full sm:w-auto gap-2">
+                    Browse Slots <ArrowRight className="w-5 h-5" />
+                  </Button>
+                </Link>
               </div>
-
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="hidden lg:block shrink-0"
-              >
-                <div className="relative w-[380px] h-[380px]">
-                  <div className="absolute inset-0 bg-primary/20 rounded-full blur-[100px] animate-pulse" />
-                  <img 
-                    src="/certified-seal.png" 
-                    alt="Certified Australian Slot Master" 
-                    className="relative z-10 w-full h-full object-contain drop-shadow-[0_0_30px_rgba(255,215,0,0.3)]"
-                  />
-                </div>
-              </motion.div>
             </motion.div>
           </div>
         </div>
