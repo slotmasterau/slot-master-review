@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, Trophy, Zap, Star } from "lucide-react";
+import { ArrowRight, Trophy, Zap, Star, ShieldCheck } from "lucide-react";
 import { useSlots } from "@/hooks/use-slots";
 import { useCasinos } from "@/hooks/use-casinos";
 import { usePosts } from "@/hooks/use-posts";
@@ -72,6 +72,11 @@ export default function HomePage() {
                     alt="Slot Master AU" 
                     className="w-full h-full object-contain rounded-full drop-shadow-[0_0_30px_rgba(255,215,0,0.5)]"
                   />
+                  {/* Certified Seal Overlay */}
+                  <div className="absolute -bottom-2 -right-2 bg-primary text-primary-foreground px-4 py-1.5 rounded-full font-bold text-[10px] tracking-tighter shadow-2xl border-2 border-background transform rotate-12 flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3" />
+                    CERTIFIED SEAL
+                  </div>
                 </div>
               </div>
             </motion.div>
