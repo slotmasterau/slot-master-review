@@ -47,9 +47,9 @@ export default function SlotDetailsPage() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row gap-8 items-start">
             {/* Image */}
-            <div className="w-full md:w-1/4 rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 border border-white/10 aspect-square relative group">
+            <div className="w-full md:w-1/4 rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 border border-white/10 aspect-square relative group bg-white/5">
               {slot.imageUrl ? (
-                <img src={slot.imageUrl} alt={slot.title} className="w-full h-full object-contain p-4 bg-white/5" />
+                <img src={slot.imageUrl} alt={slot.title} className="w-full h-full object-contain p-4" />
               ) : (
                 <div className="w-full h-full bg-muted flex items-center justify-center text-muted-foreground">
                   No Image
