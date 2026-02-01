@@ -69,15 +69,9 @@ export default function HomePage() {
                 <div className="relative w-full h-full rounded-full border border-primary/20 p-8 bg-black/40 backdrop-blur-sm flex items-center justify-center">
                   <img 
                     src="/logo.png" 
-                    alt="Slot Master AU Certified" 
+                    alt="Slot Master AU" 
                     className="w-full h-full object-contain rounded-full drop-shadow-[0_0_30px_rgba(255,215,0,0.5)]"
                   />
-                  {/* Rotating text or badge could go here, but keeping it clean as per logo style */}
-                </div>
-
-                {/* Authority Badge overlay */}
-                <div className="absolute -bottom-4 -right-4 bg-primary text-primary-foreground px-6 py-2 rounded-full font-bold text-sm shadow-2xl border-2 border-background transform rotate-12">
-                  CERTIFIED AUTHORITY
                 </div>
               </div>
             </motion.div>
