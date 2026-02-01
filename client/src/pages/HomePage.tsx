@@ -67,10 +67,12 @@ export default function HomePage() {
                 
                 {/* The Logo "Seal" in the position indicated by the red circle in the user's photo */}
                 <div className="relative w-full h-full rounded-full border border-primary/20 p-8 bg-black/40 backdrop-blur-sm flex items-center justify-center">
-                  <img 
+                  <motion.img 
                     src="/logo.png" 
                     alt="Slot Master AU" 
                     className="w-full h-full object-contain rounded-full drop-shadow-[0_0_30px_rgba(255,215,0,0.5)]"
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                   />
                 </div>
               </div>
