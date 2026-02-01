@@ -1,13 +1,20 @@
+import { useState } from "react";
 import { useCasinos } from "@/hooks/use-casinos";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Trophy, ShieldCheck, Zap } from "lucide-react";
+import { Trophy, ShieldCheck, Zap, Search } from "lucide-react";
 import { StarRating } from "@/components/StarRating";
 import { Button } from "@/components/ui/button";
 import { Helmet } from "react-helmet-async";
+import { Input } from "@/components/ui/input";
 
 export default function CasinosPage() {
   const { data: casinos, isLoading } = useCasinos();
+  const [search, setSearch] = useState("");
+
+  const filteredCasinos = casinos?.filter(casino => 
+    casino.title.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
     <div className="min-h-screen pt-24 pb-24">
@@ -17,12 +24,23 @@ export default function CasinosPage() {
       </Helmet>
 
       <div className="container mx-auto px-4">
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">Top Casinos</h1>
-          <p className="text-muted-foreground text-lg max-w-2xl">
-            Our experts have vetted dozens of platforms to bring you only the most reliable 
-            and rewarding online casinos. Licensed, safe, and fair.
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">Top Casinos</h1>
+            <p className="text-muted-foreground text-lg max-w-2xl">
+              Our experts have vetted dozens of platforms to bring you only the most reliable 
+              and rewarding online casinos. Licensed, safe, and fair.
+            </p>
+          </div>
+          <div className="relative w-full md:w-80">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input 
+              placeholder="Search casinos..." 
+              className="pl-10 bg-card border-white/10"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
         </div>
 
         {isLoading ? (
@@ -33,7 +51,7 @@ export default function CasinosPage() {
           </div>
         ) : (
           <div className="space-y-6">
-            {casinos?.map((casino, idx) => (
+            {filteredCasinos?.map((casino, idx) => (
               <motion.div
                 key={casino.id}
                 initial={{ opacity: 0, x: -20 }}

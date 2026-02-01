@@ -1,12 +1,20 @@
+import { useState } from "react";
 import { useSlots } from "@/hooks/use-slots";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Gamepad2, Star, Zap } from "lucide-react";
+import { Gamepad2, Star, Zap, Search } from "lucide-react";
 import { StarRating } from "@/components/StarRating";
 import { Helmet } from "react-helmet-async";
+import { Input } from "@/components/ui/input";
 
 export default function SlotsPage() {
   const { data: slots, isLoading } = useSlots();
+  const [search, setSearch] = useState("");
+
+  const filteredSlots = slots?.filter(slot => 
+    slot.title.toLowerCase().includes(search.toLowerCase()) ||
+    slot.provider.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
     <div className="min-h-screen pt-24 pb-24">
@@ -16,12 +24,23 @@ export default function SlotsPage() {
       </Helmet>
 
       <div className="container mx-auto px-4">
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">Slot Reviews</h1>
-          <p className="text-muted-foreground text-lg max-w-2xl">
-            In-depth analysis of the latest and most popular online slots. 
-            We check RTP, volatility, and bonus features to help you find the best games.
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">Slot Reviews</h1>
+            <p className="text-muted-foreground text-lg max-w-2xl">
+              In-depth analysis of the latest and most popular online slots. 
+              We check RTP, volatility, and bonus features to help you find the best games.
+            </p>
+          </div>
+          <div className="relative w-full md:w-80">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input 
+              placeholder="Search slots or providers..." 
+              className="pl-10 bg-card border-white/10"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
         </div>
 
         {isLoading ? (
@@ -32,7 +51,7 @@ export default function SlotsPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {slots?.map((slot, idx) => (
+            {filteredSlots?.map((slot, idx) => (
               <motion.div
                 key={slot.id}
                 initial={{ opacity: 0, y: 20 }}
