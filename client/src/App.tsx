@@ -16,6 +16,8 @@ import CasinoDetailsPage from "@/pages/CasinoDetailsPage";
 import BlogPage from "@/pages/BlogPage";
 import PostPage from "@/pages/PostPage";
 import ResponsibleGamblingPage from "@/pages/ResponsibleGamblingPage";
+import PrivacyPolicyPage from "@/pages/PrivacyPolicyPage";
+import TermsOfServicePage from "@/pages/TermsOfServicePage";
 import AdminDashboard from "@/pages/AdminDashboard";
 import AuthPage from "@/pages/AuthPage";
 import NotFound from "@/pages/not-found";
@@ -34,6 +36,8 @@ function Router() {
           <Route path="/blog" component={BlogPage} />
           <Route path="/blog/:slug" component={PostPage} />
           <Route path="/responsible-gambling" component={ResponsibleGamblingPage} />
+          <Route path="/privacy-policy" component={PrivacyPolicyPage} />
+          <Route path="/terms-of-service" component={TermsOfServicePage} />
           
           {/* Admin Routes */}
           <Route path="/auth" component={AuthPage} />

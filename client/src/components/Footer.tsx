@@ -46,8 +46,8 @@ export function Footer() {
             <ul className="space-y-2">
               {[
                 { label: "Responsible Gambling", href: "/responsible-gambling" },
-                { label: "Privacy Policy", href: "#" },
-                { label: "Terms of Service", href: "#" },
+                { label: "Privacy Policy", href: "/privacy-policy" },
+                { label: "Terms of Service", href: "/terms-of-service" },
                 { label: "Contact Us", href: "#" },
               ].map((link) => (
                 <li key={link.href}>
