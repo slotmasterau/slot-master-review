@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useSlots } from "@/hooks/use-slots";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Gamepad2, Star, Zap, Search } from "lucide-react";
+import { Gamepad2, Star, Zap, Search, Calendar } from "lucide-react";
 import { StarRating } from "@/components/StarRating";
 import { Helmet } from "react-helmet-async";
 import { Input } from "@/components/ui/input";
@@ -19,7 +19,7 @@ export default function SlotsPage() {
   return (
     <div className="min-h-screen pt-24 pb-24">
       <Helmet>
-        <title>Online Slot Reviews - SlotMaster</title>
+        <title>Online Slot Reviews - Slot Master AU</title>
         <meta name="description" content="Discover the best online slots with high RTP, detailed reviews, and play demo games." />
       </Helmet>
 
@@ -77,7 +77,13 @@ export default function SlotsPage() {
                       </div>
                     </div>
                     <div className="p-6 flex flex-col flex-grow">
-                      <div className="text-xs font-bold text-primary/80 mb-2 uppercase tracking-wider">{slot.provider}</div>
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="text-xs font-bold text-primary/80 uppercase tracking-wider">{slot.provider}</div>
+                        <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
+                          <Calendar className="w-3 h-3" />
+                          {new Date(slot.createdAt).toLocaleDateString()}
+                        </div>
+                      </div>
                       <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{slot.title}</h3>
                       <div className="mt-auto pt-4 flex items-center justify-between border-t border-white/5">
                         <StarRating rating={slot.rating} size="sm" />

@@ -2,7 +2,7 @@ import { useParams } from "wouter";
 import { useSlot } from "@/hooks/use-slots";
 import { StarRating } from "@/components/StarRating";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, XCircle, BarChart3, Trophy, ArrowRight, Zap } from "lucide-react";
+import { CheckCircle2, XCircle, BarChart3, Trophy, ArrowRight, Zap, Calendar } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
 export default function SlotDetailsPage() {
@@ -47,9 +47,9 @@ export default function SlotDetailsPage() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row gap-8 items-start">
             {/* Image */}
-            <div className="w-full md:w-1/3 rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 border border-white/10 aspect-video relative group">
+            <div className="w-full md:w-1/4 rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 border border-white/10 aspect-square relative group">
               {slot.imageUrl ? (
-                <img src={slot.imageUrl} alt={slot.title} className="w-full h-full object-cover" />
+                <img src={slot.imageUrl} alt={slot.title} className="w-full h-full object-contain p-4 bg-white/5" />
               ) : (
                 <div className="w-full h-full bg-muted flex items-center justify-center text-muted-foreground">
                   No Image
@@ -69,10 +69,14 @@ export default function SlotDetailsPage() {
 
             {/* Info */}
             <div className="flex-1">
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex items-center gap-4 mb-4">
                 <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                   {slot.provider}
                 </span>
+                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <Calendar className="w-3.5 h-3.5" />
+                  Posted: {new Date(slot.createdAt).toLocaleDateString()}
+                </div>
                 <StarRating rating={slot.rating} />
               </div>
 
