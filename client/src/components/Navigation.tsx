@@ -10,7 +10,8 @@ import {
   Newspaper, 
   ShieldCheck, 
   LogOut,
-  LayoutDashboard
+  LayoutDashboard,
+  Home
 } from "lucide-react";
 import { useState } from "react";
 
@@ -21,6 +22,7 @@ export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
 
   const links = [
+    { href: "/", label: "Home", icon: Home },
     { href: "/slots", label: "Slots Review", icon: Gamepad },
     { href: "/casinos", label: "Top Casinos", icon: Dices },
     { href: "/blog", label: "Strategy Guide", icon: Newspaper },
