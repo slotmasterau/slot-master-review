@@ -84,7 +84,7 @@ export function Footer() {
           </div>
           
             <div className="text-center mt-8 text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Slot Master AU. All rights reserved.
+            © 2024 Slot Master AU. All rights reserved.
           </div>
         </div>
       </div>
